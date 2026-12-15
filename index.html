@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111827">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Approach Log">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>Approach Log — Personal Growth Tracker</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#172033;--muted:#6b7280;--line:#e6eaf1;--accent:#6558e8;--accent2:#eeeaff;--green:#138a62;--red:#d65b5b;--shadow:0 12px 35px rgba(26,35,60,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:1200px;margin:auto;padding:28px 22px 48px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:25px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:var(--accent);color:white;display:grid;place-items:center;font-size:20px;font-weight:800}.brand h1{font-size:21px;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 14px;font-weight:650;color:var(--ink)}.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}.btn:hover{filter:brightness(.97)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.stat{padding:17px 18px}.stat .label{color:var(--muted);font-size:12px;font-weight:650}.stat .value{font-size:27px;font-weight:800;margin-top:5px}.stat .hint{color:var(--muted);font-size:12px;margin-top:1px}
+.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(330px,.85fr);gap:18px;align-items:start}.panel{padding:18px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.panel h2{font-size:16px;margin:0}.month-nav{display:flex;align-items:center;gap:10px}.month-nav strong{min-width:145px;text-align:center}.icon-btn{border:1px solid var(--line);background:#fff;border-radius:8px;width:32px;height:32px}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.weekday{text-align:center;color:var(--muted);font-size:11px;font-weight:750;padding:7px 0}.day{min-height:83px;border:1px solid var(--line);border-radius:10px;padding:7px;background:#fff;text-align:left;color:var(--ink);position:relative}.day.muted{opacity:.38}.day.today{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.day.selected{background:var(--accent2);border-color:var(--accent)}.daynum{font-size:12px;font-weight:700}.daycount{display:block;margin-top:9px;color:var(--accent);font-size:11px;font-weight:750}.daydot{display:inline-block;width:6px;height:6px;background:var(--green);border-radius:50%;margin-right:4px}
+.legend{font-size:12px;color:var(--muted);margin-top:12px}.selected-date{font-size:13px;color:var(--muted);margin:0 0 12px}.log-list{display:flex;flex-direction:column;gap:9px}.log-item{border:1px solid var(--line);border-radius:12px;padding:12px}.log-top{display:flex;justify-content:space-between;gap:8px}.log-title{font-weight:750}.log-meta{font-size:12px;color:var(--muted);margin-top:3px}.log-numbers{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin-top:9px}.log-numbers b{color:var(--accent)}.log-actions{display:flex;gap:6px}.tiny{border:0;background:transparent;color:var(--muted);font-size:12px;padding:3px}.empty{color:var(--muted);text-align:center;padding:26px 10px;font-size:13px}
+.form-panel{margin-top:18px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:700;color:#4b5563}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 11px;background:#fff;color:var(--ink);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #6558e81a}.field textarea{resize:vertical;min-height:74px}.form-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}.form-note{font-size:11px;color:var(--muted)}.right-col{display:flex;flex-direction:column;gap:18px}.insight{font-size:13px;color:var(--muted);line-height:1.6}.progress{height:8px;background:#edf0f6;border-radius:20px;overflow:hidden;margin:8px 0 14px}.progress span{display:block;height:100%;background:var(--accent);border-radius:20px}.metric-row{display:flex;justify-content:space-between;font-size:13px;margin:9px 0}.pill{font-size:11px;background:#f0f2f7;padding:4px 8px;border-radius:20px;color:#596174}
+footer{text-align:center;color:#9aa1ae;font-size:11px;margin-top:22px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.app{padding:18px 12px 35px}header{align-items:flex-start;flex-direction:column}.stats{gap:8px}.stat{padding:13px}.stat .value{font-size:23px}.day{min-height:67px;padding:5px}.daycount{font-size:9px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">A</div><div><h1>Approach Log</h1><p>Build confidence through thoughtful, respectful practice.</p></div></div>
+ <div class="actions"><button class="btn" id="exportBtn">Export data</button><button class="btn" id="importBtn">Import data</button><input type="file" id="importFile" accept="application/json" hidden><button class="btn primary" id="newLogBtn">＋ Add a log</button></div>
+</header>
+<section class="stats">
+ <div class="stat"><div class="label">APPROACHES</div><div class="value" id="totalApproaches">0</div><div class="hint">All-time total</div></div>
+ <div class="stat"><div class="label">CONVERSATIONS</div><div class="value" id="totalConversations">0</div><div class="hint">Meaningful exchanges</div></div>
+ <div class="stat"><div class="label">DAYS PRACTICED</div><div class="value" id="daysPracticed">0</div><div class="hint">Unique days with a log</div></div>
+ <div class="stat"><div class="label">CONTACT EXCHANGES</div><div class="value" id="totalContacts">0</div><div class="hint">Mutual, voluntary exchanges</div></div>
+</section>
+<div class="layout">
+ <main>
+  <section class="panel">
+   <div class="panel-head"><h2>Activity calendar</h2><div class="month-nav"><button class="icon-btn" id="prevMonth" aria-label="Previous month">‹</button><strong id="monthLabel"></strong><button class="icon-btn" id="nextMonth" aria-label="Next month">›</button></div></div>
+   <div class="calendar" id="calendar"></div>
+   <div class="legend">● A day with one or more logs · Select a date to view its entries</div>
+  </section>
+  <section class="panel form-panel" id="formPanel">
+   <div class="panel-head"><h2 id="formTitle">Add a practice log</h2><span class="pill">Private on this device</span></div>
+   <form id="logForm">
+    <input type="hidden" id="editId">
+    <div class="form-grid">
+     <div class="field"><label for="date">Date</label><input id="date" type="date" required></div>
+     <div class="field"><label for="setting">Setting / context</label><select id="setting"><option>Cafe</option><option>Street / public space</option><option>Social event</option><option>Class / workshop</option><option>Store / mall</option><option>Other</option></select></div>
+     <div class="field"><label for="location">General location (optional)</label><input id="location" placeholder="e.g. Koregaon Park"></div>
+     <div class="field"><label for="approaches">Approaches initiated</label><input id="approaches" type="number" min="0" max="999" value="1" required></div>
+     <div class="field"><label for="conversations">Conversations started</label><input id="conversations" type="number" min="0" max="999" value="0"></div>
+     <div class="field"><label for="positive">Positive / engaging interactions</label><input id="positive" type="number" min="0" max="999" value="0"></div>
+     <div class="field"><label for="contacts">Mutual contact exchanges</label><input id="contacts" type="number" min="0" max="999" value="0"></div>
+     <div class="field"><label for="followups">Follow-ups planned</label><input id="followups" type="number" min="0" max="999" value="0"></div>
+     <div class="field"><label for="confidence">Confidence level</label><select id="confidence"><option value="1">1 — Very nervous</option><option value="2">2 — Nervous</option><option value="3" selected>3 — Comfortable</option><option value="4">4 — Confident</option><option value="5">5 — Very confident</option></select></div>
+     <div class="field"><label for="energy">Energy level</label><select id="energy"><option>Low</option><option selected>Moderate</option><option>High</option></select></div>
+     <div class="field full"><label for="opener">Opener / what I tried (optional)</label><input id="opener" placeholder="A simple, situational conversation starter"></div>
+     <div class="field full"><label for="reflection">Reflection — what went well / what to improve</label><textarea id="reflection" placeholder="Focus on your actions, listening, boundaries and what you learned."></textarea></div>
+    </div>
+    <div class="form-footer"><span class="form-note">Log patterns, not people's identities. Respect a no or disengagement.</span><div><button type="button" class="btn" id="cancelEdit" hidden>Cancel</button> <button class="btn primary" type="submit" id="saveBtn">Save log</button></div></div>
+   </form>
+  </section>
+ </main>
+ <aside class="right-col">
+  <section class="panel">
+   <div class="panel-head"><h2 id="selectedHeading">Selected day</h2><span class="pill" id="selectedCount">0 logs</span></div>
+   <p class="selected-date" id="selectedDate"></p><div class="log-list" id="logList"></div>
+  </section>
+  <section class="panel">
+   <div class="panel-head"><h2>Practice insights</h2><span class="pill">All time</span></div>
+   <div class="metric-row"><span>Conversation rate</span><b id="conversationRate">0%</b></div><div class="progress"><span id="conversationBar" style="width:0%"></span></div>
+   <div class="metric-row"><span>Positive interaction rate</span><b id="positiveRate">0%</b></div><div class="progress"><span id="positiveBar" style="width:0%"></span></div>
+   <div class="metric-row"><span>Average confidence</span><b id="avgConfidence">—</b></div>
+   <p class="insight">Use these numbers as reflection prompts, not performance scores. A respectful conversation or a graceful exit can both be successful practice.</p>
+  </section>
+ </aside>
+</div>
+<footer>Approach Log · Your entries stay in this browser unless you export them. No account or server required.</footer>
+</div>
+<script>
+const KEY='approach-log-v1';
+let logs=load(), view=new Date(), selected=iso(new Date());
+const $=id=>document.getElementById(id);
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(logs));render()}
+function iso(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function totals(){return logs.reduce((a,l)=>{for(const k of ['approaches','conversations','positive','contacts','followups'])a[k]+=Number(l[k]||0);a.conf+=Number(l.confidence||0);a.n++;return a},{approaches:0,conversations:0,positive:0,contacts:0,followups:0,conf:0,n:0})}
+function renderStats(){let t=totals();$('totalApproaches').textContent=t.approaches;$('totalConversations').textContent=t.conversations;$('totalContacts').textContent=t.contacts;$('daysPracticed').textContent=new Set(logs.map(x=>x.date)).size;
+let cr=t.approaches?Math.round(t.conversations/t.approaches*100):0,pr=t.approaches?Math.round(t.positive/t.approaches*100):0;
+$('conversationRate').textContent=cr+'%';$('positiveRate').textContent=pr+'%';$('conversationBar').style.width=Math.min(cr,100)+'%';$('positiveBar').style.width=Math.min(pr,100)+'%';$('avgConfidence').textContent=t.n?(t.conf/t.n).toFixed(1)+' / 5':'—'}
+function renderCalendar(){let y=view.getFullYear(),m=view.getMonth(),first=new Date(y,m,1),start=new Date(y,m,1-first.getDay()),today=iso(new Date());$('monthLabel').textContent=first.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+let counts={};logs.forEach(l=>counts[l.date]=(counts[l.date]||0)+1);let out=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(x=>`<div class="weekday">${x}</div>`).join('');
+for(let i=0;i<42;i++){let d=new Date(start);d.setDate(start.getDate()+i);let key=iso(d),n=counts[key]||0;out+=`<button class="day ${d.getMonth()!==m?'muted':''} ${key===today?'today':''} ${key===selected?'selected':''}" data-date="${key}"><span class="daynum">${d.getDate()}</span>${n?`<span class="daycount"><span class="daydot"></span>${n} log${n>1?'s':''}</span>`:''}</button>`}
+$('calendar').innerHTML=out;$('calendar').querySelectorAll('[data-date]').forEach(b=>b.onclick=()=>{selected=b.dataset.date;renderCalendar();renderSelected()})}
+function renderSelected(){let dayLogs=logs.filter(l=>l.date===selected).sort((a,b)=>b.created-a.created);let d=new Date(selected+'T12:00:00');$('selectedHeading').textContent='Selected day';$('selectedDate').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});$('selectedCount').textContent=dayLogs.length+' log'+(dayLogs.length===1?'':'s');
+$('logList').innerHTML=dayLogs.length?dayLogs.map(l=>`<article class="log-item"><div class="log-top"><div><div class="log-title">${safe(l.setting)}${l.location?' · '+safe(l.location):''}</div><div class="log-meta">Confidence ${l.confidence}/5 · ${safe(l.energy)} energy</div></div><div class="log-actions"><button class="tiny" data-edit="${l.id}">Edit</button><button class="tiny" data-delete="${l.id}">Delete</button></div></div><div class="log-numbers"><span><b>${l.approaches}</b> approaches</span><span><b>${l.conversations}</b> conversations</span><span><b>${l.positive}</b> positive</span><span><b>${l.contacts}</b> contacts</span></div>${l.opener?`<div class="log-meta">Opener: ${safe(l.opener)}</div>`:''}${l.reflection?`<div class="log-meta">${safe(l.reflection)}</div>`:''}</article>`).join(''):'<div class="empty">No logs for this day yet.<br>Add a log to start tracking.</div>';
+$('logList').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editLog(b.dataset.edit));$('logList').querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{if(confirm('Delete this log?')){logs=logs.filter(l=>l.id!==b.dataset.delete);persist()}})}
+function render(){renderStats();renderCalendar();renderSelected()}
+function resetForm(){ $('logForm').reset();$('date').value=selected;$('editId').value='';$('formTitle').textContent='Add a practice log';$('saveBtn').textContent='Save log';$('cancelEdit').hidden=true;$('approaches').value=1}
+function editLog(id){let l=logs.find(x=>x.id===id);if(!l)return;for(let k of ['date','setting','location','approaches','conversations','positive','contacts','followups','confidence','energy','opener','reflection'])$(k).value=l[k]??'';$('editId').value=id;$('formTitle').textContent='Edit practice log';$('saveBtn').textContent='Update log';$('cancelEdit').hidden=false;$('formPanel').scrollIntoView({behavior:'smooth',block:'start'})}
+$('logForm').onsubmit=e=>{e.preventDefault();let id=$('editId').value;let item={id:id||crypto.randomUUID(),created:Date.now(),date:$('date').value,setting:$('setting').value,location:$('location').value.trim(),approaches:+$('approaches').value,conversations:+$('conversations').value,positive:+$('positive').value,contacts:+$('contacts').value,followups:+$('followups').value,confidence:+$('confidence').value,energy:$('energy').value,opener:$('opener').value.trim(),reflection:$('reflection').value.trim()};
+if(item.conversations>item.approaches||item.positive>item.conversations||item.contacts>item.conversations){alert('Please check your counts: conversations cannot exceed approaches, positive interactions cannot exceed conversations, and contact exchanges cannot exceed conversations.');return}
+if(id)logs=logs.map(x=>x.id===id?item:x);else logs.push(item);selected=item.date;view=new Date(item.date+'T12:00:00');persist();resetForm()};
+$('cancelEdit').onclick=resetForm;$('newLogBtn').onclick=()=>{$('formPanel').scrollIntoView({behavior:'smooth'});resetForm()};$('prevMonth').onclick=()=>{view.setMonth(view.getMonth()-1);renderCalendar()};$('nextMonth').onclick=()=>{view.setMonth(view.getMonth()+1);renderCalendar()};
+$('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(logs,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='approach-log-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text());if(!Array.isArray(data)||!data.every(x=>x.date&&x.id))throw Error();if(confirm('Import and merge these logs with your current entries?')){let map=new Map(logs.map(x=>[x.id,x]));data.forEach(x=>map.set(x.id,x));logs=[...map.values()];persist()}}catch{alert('That file does not look like a valid Approach Log JSON backup.')}e.target.value=''};
+$('date').value=selected;render();
+if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(()=>{})); }
+</script>
+</body></html>
